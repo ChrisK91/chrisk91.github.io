@@ -267,7 +267,8 @@ video { display: block; width: 100%; background: #000; }
 .code .line, .prose pre .line { display: flex; padding: 0 16px; background: var(--cb); }
 .code .line.hl { background: var(--hl); box-shadow: inset 4px 0 0 var(--ox); }
 .code .cl { flex: 1 0 auto; }
-.code .ln { flex: none; position: sticky; left: 0; z-index: 1; width: 50px; padding-left: 16px; margin-left: -16px; background: inherit; color: var(--tc); user-select: none; }
+.code pre code { counter-reset: ln; }
+.code .line::before { counter-increment: ln; content: counter(ln); text-align: left; flex: none; position: sticky; left: 0; z-index: 1; width: 50px; padding-left: 16px; margin-left: -16px; background: inherit; color: var(--tc); user-select: none; }
 .code table { border: 0; margin: 0; display: table; width: 100%; font: inherit; }
 .code td, .code th { border: 0; padding: 0; }
 .code td:first-child { width: 1%; padding: 14px 0 14px 12px; user-select: none; color: var(--tc); text-align: right; }
@@ -365,7 +366,7 @@ video { display: block; width: 100%; background: #000; }
   .code .cp { right: 8px; }
   .code pre { font-size: 13px; line-height: 1.7; }
   .code .line { padding: 0 12px; }
-  .code .ln { width: 46px; padding-left: 12px; margin-left: -12px; }
+  .code .line::before { width: 46px; padding-left: 12px; margin-left: -12px; }
   .fields { gap: 4px 16px; font-size: 12px; }
   .pn { margin-top: 52px; }
 }
@@ -388,10 +389,8 @@ picture { display: block; }
 .arch .ar.read .t { color: var(--mu); }
 .arch .ar.read time::before { content: "✓ "; color: var(--ot); }
 
-/* search (Pagefind default UI, mapped to the theme) */
-.search { --pagefind-ui-scale: .95; --pagefind-ui-primary: var(--mint); --pagefind-ui-text: var(--ink); --pagefind-ui-background: var(--card); --pagefind-ui-border: var(--edge); --pagefind-ui-tag: var(--alt); --pagefind-ui-border-width: 2px; --pagefind-ui-border-radius: 0; --pagefind-ui-font: var(--font-body); max-width: 780px; }
-.search .pagefind-ui__search-input { font-family: var(--font-mono); background: var(--card); color: var(--ink); height: 56px; }
-.search .pagefind-ui__result { border-top: 2px solid var(--edge); }
-.search .pagefind-ui__result-link { color: var(--ot); font-family: var(--font-display); font-weight: 800; }
-.search .pagefind-ui__button { background: var(--yel); color: #0A1824; border: 2px solid var(--edge); font-family: var(--font-mono); font-weight: 700; }
-.search mark { background: var(--yel); color: #0A1824; }
+/* search (Pagefind component UI, mapped to the theme) */
+.search { --pf-background: var(--card); --pf-text: var(--ink); --pf-text-secondary: var(--mu); --pf-text-muted: var(--mu); --pf-border: var(--edge); --pf-border-focus: var(--yel); --pf-border-radius: 0; --pf-hover: var(--alt); --pf-mark: var(--yel); --pf-font: var(--font-body); --pf-input-height: 56px; --pf-result-title-font-size: 20px; --pf-outline-focus: var(--yel); max-width: 780px; }
+.search pagefind-results a { color: var(--ot); }
+.search pagefind-input input { font-family: var(--font-mono); }
+.search mark { color: #0A1824; }

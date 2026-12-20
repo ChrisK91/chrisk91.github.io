@@ -1,4 +1,4 @@
-{{- $opts := "lineNos=inline, noClasses=false" -}}
+{{- $opts := "noClasses=false" -}}
 {{- with .Get "hl" }}{{ $opts = printf "%s, hl_lines=%s" $opts . }}{{ end -}}
 <div class="code">
   {{- with .Get "filename" }}<span class="tb">{{ . }}</span>{{ end }}
