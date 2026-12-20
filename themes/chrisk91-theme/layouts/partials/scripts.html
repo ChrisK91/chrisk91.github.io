@@ -1,0 +1,56 @@
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* light / dark toggle: remembered in localStorage, no cookie */
+  var btn = document.getElementById('theme-toggle');
+  function isLight() {
+    var t = root.getAttribute('data-theme');
+    return t ? t === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches;
+  }
+  function label() { btn.textContent = isLight() ? 'Dark' : 'Light'; }
+  if (btn) {
+    btn.hidden = false; label();
+    btn.addEventListener('click', function () {
+      var next = isLight() ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+  }
+
+  /* copy buttons on code blocks */
+  document.querySelectorAll('.code').forEach(function (box) {
+    var cp = box.querySelector('.cp');
+    if (!cp || !navigator.clipboard) return;
+    cp.hidden = false;
+    cp.addEventListener('click', function () {
+      var lines = box.querySelectorAll('.cl');
+      var text = lines.length ? Array.prototype.map.call(lines, function (l) { return l.textContent.replace(/\n$/, ''); }).join('\n') : box.querySelector('pre').textContent;
+      navigator.clipboard.writeText(text).then(function () {
+        cp.textContent = 'COPIED ✓'; setTimeout(function () { cp.textContent = 'COPY'; }, 1800);
+      });
+    });
+  });
+
+  /* contents rail: mark the section being read (the last heading above 40% of the window) */
+  var links = document.querySelectorAll('.rail a[href^="#"]:not(.top)');
+  if (links.length) {
+    var items = [];
+    links.forEach(function (a) {
+      var el = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+      if (el) items.push({ a: a, el: el });
+    });
+    var ticking = false;
+    function mark() {
+      ticking = false;
+      var cur = items[0];
+      items.forEach(function (it) { if (it.el.getBoundingClientRect().top < window.innerHeight * 0.4) cur = it; });
+      items.forEach(function (it) { if (it === cur) it.a.setAttribute('aria-current', 'true'); else it.a.removeAttribute('aria-current'); });
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }, { passive: true });
+    window.addEventListener('resize', mark);
+    mark();
+  }
+})();
+</script>

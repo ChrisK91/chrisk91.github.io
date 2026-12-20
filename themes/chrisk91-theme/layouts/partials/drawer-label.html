@@ -1,0 +1,2 @@
+{{- /* .n "01", .title, .url (optional), .size "" | "m" | "s", .h "h1" | "h2" */ -}}
+<div class="lh {{ .size }}"><small>Drawer {{ .n }}</small><{{ .h | default "h2" }} class="t">{{ with .url }}<a href="{{ . }}">{{ $.title }}</a>{{ else }}{{ .title }}{{ end }}</{{ .h | default "h2" }}></div>

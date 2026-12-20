@@ -1,0 +1,11 @@
+{{- /* .pages (already sorted newest first), .open (open the newest year) */ -}}
+<div class="arch">
+  {{- range $i, $g := (.pages.GroupByDate "2006") }}
+  <details{{ if and $.open (eq $i 0) }} open{{ end }}>
+    <summary>{{ $g.Key }}<span>{{ len $g.Pages }} {{ if eq (len $g.Pages) 1 }}card{{ else }}cards{{ end }}</span></summary>
+    {{- range $g.Pages }}
+    <a class="ar" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time><span class="t">{{ .Title }}</span>{{ with index (.Params.tags | default slice) 0 }}<i>{{ . }}</i>{{ end }}</a>
+    {{- end }}
+  </details>
+  {{- end }}
+</div>

@@ -1,2 +1,7 @@
 {{ define "main" }}
+<section class="drawer">
+  <div class="lab"><div class="lh"><small>Drawer</small><h1 class="t">{{ .Title }}</h1></div></div>
+  {{ with .Content }}<div class="list-intro">{{ . }}</div>{{ end }}
+  {{ partial "archive.html" (dict "pages" .Pages.ByDate.Reverse "open" true) }}
+</section>
 {{ end }}

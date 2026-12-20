@@ -3,46 +3,65 @@ disablePathToLower: true
 locale: en-us
 title: ChrisK91.me
 theme: chrisk91-theme
-disqusShortname: http-chrisk91-me
-#googleAnalytics: "G-30MHG4HNXJ"
 summaryLength: 100
-
-build:
-  buildStats:
-    enable: true
-  cachebusters:
-  - source: 'assets/notwatching/hugo_stats\.json'
-    target: css
-  - source: '(postcss|tailwind)\.config\.js'
-    target: css
-module:
-  mounts:
-  - source: assets
-    target: assets
-  - disableWatch: true
-    source: hugo_stats.json
-    target: assets/notwatching/hugo_stats.json
 
 markup:
   goldmark:
     renderer:
       unsafe: true
+  highlight:
+    noClasses: false
+    guessSyntax: false
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
 
-menu:
+# Main navigation. Items with "xl" are hidden on phones, "external" items get an arrow.
+menus:
+  main:
+    - name: Writing
+      url: /post/
+      weight: 10
+    - name: Projects
+      url: /#projects
+      weight: 20
+    - name: About
+      url: /pages/about/
+      weight: 30
+    - name: Photos
+      url: https://christian-j.com/
+      weight: 40
+      params: {external: true, xl: true}
+    - name: medist
+      url: https://medist.org/
+      weight: 50
+      params: {external: true, xl: true}
+    - name: GitHub
+      url: https://github.com/ChrisK91
+      weight: 60
+      params: {external: true, xl: true}
   tools:
-  - name: EKG visualizer
-    url: https://chrisk91.me/ekgApp/
-    weight: 0
+    - name: EKG visualizer
+      url: https://chrisk91.me/ekgApp/
+      weight: 0
 
 params:
+  tagline: doctor · programmer · tinkerer
+  description: Technology musings, side projects and hobbies of a doctor who programs.
+  github: https://github.com/ChrisK91
+  mastodon: https://med-mastodon.com/@chris
+  # privacy-friendly analytics (no cookies, honours Do Not Track); remove to disable
+  analytics:
+    src: https://analytics.chrisk91.me/script.js
+    id: 5a247147-998a-4f84-a2a4-e5215f899bf4
   otherSites:
     - url: https://christian-j.com/
       title: christian-j.com
-      description: My second website where I write about photography-related topics. These topics are more separate than the technical posts on this page, so I wanted to group them a bit more.
+      label: photography
     - url: https://medist.org/
       title: medist.org
-      description: Checklists and calculators related to medicine can be found here. In a sense, these are stuff I collect during work, and that I write and publish to the web using static site generation.
-      
+      label: medical checklists
+
 security:
   allowContent:
   - '! ^text/html$'

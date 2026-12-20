@@ -1,8 +1,9 @@
 {{ define "main" }}
-<div class="p-2 md:pt-16 xl:pt-32 md:pl-8 xl:pl-32 2xl:pl-48 mt-4 mb-8 bg-white shadow-lg md:p-8 min-w-0 w-full">
-    <div class="prose max-w-full lg:prose-xl break-words" id="content">
-        <h1>{{ .Title }}</h1>
-        {{ .Content }}
-    </div>
+<div class="plain">
+  <article class="kc rec">
+    <div class="tabs"><span class="tab">Page</span></div>
+    <h1>{{ .Title }}</h1>
+    <div class="prose">{{ .Content }}</div>
+  </article>
 </div>
 {{ end }}

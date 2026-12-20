@@ -1,3 +1,1 @@
-<div class="not-prose grid grid-cols-{{ .Get "cols" }} gap-2 md:gap-4 xl:gap-6 ">
-{{ .Inner }}
-</div>
+<div class="figgrid" style="--cols:{{ .Get "cols" | default 2 }}">{{ .Inner }}</div>

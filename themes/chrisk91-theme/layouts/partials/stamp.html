@@ -1,0 +1,3 @@
+{{- /* .kind "p" or "s", .text, .url, .ctx (spoken context), optional .cab (sits on the page, not on a card) */ -}}
+{{- $ext := hasPrefix .url "http" -}}
+<a class="stamp {{ .kind }}{{ if .cab }} on-cab{{ end }}" href="{{ .url }}"{{ if $ext }} rel="noopener"{{ end }}><b>{{ .text }}</b><span aria-hidden="true">{{ if $ext }}↗{{ else }}→{{ end }}</span><span class="vh"> {{ .ctx }}{{ if $ext }}, opens another site{{ end }}</span></a>

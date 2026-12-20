@@ -1,0 +1,7 @@
+{{- /* the most used tags as chips */ -}}
+{{- $tags := site.Taxonomies.tags.ByCount -}}
+{{- if $tags }}
+<nav class="tags" aria-label="Browse by tag"><span>Browse by tag</span>
+  {{- range first 7 $tags }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>{{ end -}}
+</nav>
+{{- end }}
