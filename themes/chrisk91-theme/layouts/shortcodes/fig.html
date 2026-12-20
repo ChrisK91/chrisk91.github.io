@@ -1,7 +1,7 @@
 {{- $src := .Get "src" | default (.Get 0) -}}
 {{- $cap := .Inner | strings.TrimSpace -}}
 <figure class="fig{{ if .Get "wide" }} wide{{ end }}">
-  <div class="mat"><a href="{{ $src }}" target="_blank" rel="noopener" aria-label="Open the full-size image"><img src="{{ $src }}" alt="{{ .Get "alt" }}" loading="lazy" decoding="async"></a></div>
+  <div class="mat"><a href="{{ $src }}" target="_blank" rel="noopener" aria-label="Open the full-size image">{{ partial "img.html" (dict "src" $src "alt" (.Get "alt")) }}</a></div>
   {{- if $cap }}
   <figcaption><b>FIG.</b>{{ $cap | markdownify }}</figcaption>
   {{- end }}

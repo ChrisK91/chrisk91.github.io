@@ -12,6 +12,7 @@
     <a href="{{ .URL }}"{{ if .Params.external }} rel="noopener"{{ end }}{{ if $current.IsMenuCurrent "main" . }} aria-current="page"{{ end }}{{ if .Params.xl }} class="xl"{{ end }}>{{ .Name }}{{ if .Params.external }} ↗{{ end }}</a>
     {{- end }}
     <span class="sp"></span>
+    <a href="{{ "search/" | relURL }}"{{ if eq $current.Path "/search" }} aria-current="page"{{ end }}>Search</a>
     <button type="button" id="theme-toggle" hidden aria-label="Switch between dark and light">Light</button>
   </div>
 </nav>

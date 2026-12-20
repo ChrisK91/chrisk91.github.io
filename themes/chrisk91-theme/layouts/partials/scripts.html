@@ -33,6 +33,29 @@
     });
   });
 
+  /* "already read" marks: opened posts are remembered in localStorage and punched on the cards */
+  var read = [];
+  try { read = JSON.parse(localStorage.getItem('read') || '[]'); } catch (e) {}
+  function save() { try { localStorage.setItem('read', JSON.stringify(read)); } catch (e) {} }
+  var body = document.querySelector('.rec .prose');
+  if (body && /^\/post\/./.test(location.pathname)) {
+    var path = location.pathname, done = read.indexOf(path) > -1;
+    var check = function () {
+      if (done) return;
+      var r = body.getBoundingClientRect(), seen = (window.innerHeight - r.top) / r.height;
+      if (seen >= 0.6) { done = true; read.push(path); save(); }
+    };
+    window.addEventListener('scroll', check, { passive: true });
+    check();
+  }
+  document.querySelectorAll('.rc, .arch .ar').forEach(function (card) {
+    var a = card.tagName === 'A' ? card : card.querySelector('h3 a');
+    if (a && read.indexOf(new URL(a.href, location.href).pathname) > -1) {
+      card.classList.add('read');
+      var m = document.createElement('span'); m.className = 'vh'; m.textContent = ' (already read)'; a.appendChild(m);
+    }
+  });
+
   /* contents rail: mark the section being read (the last heading above 40% of the window) */
   var links = document.querySelectorAll('.rail a[href^="#"]:not(.top)');
   if (links.length) {
@@ -47,6 +70,11 @@
       var cur = items[0];
       items.forEach(function (it) { if (it.el.getBoundingClientRect().top < window.innerHeight * 0.4) cur = it; });
       items.forEach(function (it) { if (it === cur) it.a.setAttribute('aria-current', 'true'); else it.a.removeAttribute('aria-current'); });
+      /* on phones the rail is a sticky strip: keep the current entry in view */
+      var rail = cur && cur.a.parentNode;
+      if (rail && rail.scrollWidth > rail.clientWidth && getComputedStyle(rail).flexDirection === 'row') {
+        rail.scrollTo({ left: cur.a.offsetLeft - 16, behavior: 'smooth' });
+      }
     }
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }, { passive: true });
     window.addEventListener('resize', mark);

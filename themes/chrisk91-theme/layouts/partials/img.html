@@ -1,0 +1,16 @@
+{{- /* Responsive image. .src (site path such as /images/x.png), .alt, optional .sizes, .eager, .class.
+       Images found under assets/images become 480/960/1600px WebP files in a <picture>; anything else is passed through. */ -}}
+{{- $src := .src -}}
+{{- $res := "" -}}
+{{- if and (hasPrefix $src "/images/") (not (hasSuffix $src ".gif")) (not (hasSuffix $src ".svg")) }}{{ $res = resources.Get (strings.TrimPrefix "/" $src) }}{{ end -}}
+{{- if $res }}
+  {{- $sizes := .sizes | default "(min-width: 960px) 780px, 100vw" -}}
+  {{- $base := $res -}}
+  {{- if gt $res.Width 1600 }}{{ $base = $res.Resize "1600x webp q80" }}{{ else }}{{ $base = $res.Process "webp q80" }}{{ end -}}
+  {{- $set := slice -}}
+  {{- range (slice 480 960 1600) }}{{ if lt . $res.Width }}{{ $r := $res.Resize (printf "%dx webp q80" .) }}{{ $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) }}{{ end }}{{ end -}}
+  {{- $set = $set | append (printf "%s %dw" $base.RelPermalink $base.Width) -}}
+<picture><source type="image/webp" srcset="{{ delimit $set ", " }}" sizes="{{ $sizes }}"><img src="{{ $res.RelPermalink }}" alt="{{ .alt }}" width="{{ $res.Width }}" height="{{ $res.Height }}"{{ with .class }} class="{{ . }}"{{ end }} loading="{{ if .eager }}eager{{ else }}lazy{{ end }}" decoding="async"></picture>
+{{- else -}}
+<img src="{{ $src }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }} loading="{{ if .eager }}eager{{ else }}lazy{{ end }}" decoding="async">
+{{- end -}}

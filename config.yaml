@@ -16,6 +16,19 @@ markup:
     startLevel: 2
     endLevel: 3
 
+# Images live in static/images (so existing URLs keep working) and are also mounted into assets/
+# so the theme can resize them and write WebP versions.
+module:
+  mounts:
+    - {source: content, target: content}
+    - {source: static, target: static}
+    - {source: layouts, target: layouts}
+    - {source: data, target: data}
+    - {source: assets, target: assets}
+    - {source: i18n, target: i18n}
+    - {source: archetypes, target: archetypes}
+    - {source: static/images, target: assets/images}
+
 # Main navigation. Items with "xl" are hidden on phones, "external" items get an arrow.
 menus:
   main:

@@ -20,7 +20,7 @@
     </div>
     {{- with .Params.image }}
     <figure class="mat">
-      <img src="{{ . }}" alt="{{ $.Params.imagealt | default "" }}" loading="eager" decoding="async">
+      {{ partial "img.html" (dict "src" . "alt" ($.Params.imagealt | default "") "eager" true "sizes" "(min-width: 960px) 480px, 90vw") }}
       {{- with $.Params.imagecaption }}<figcaption>{{ . }}</figcaption>{{ end }}
     </figure>
     {{- end }}

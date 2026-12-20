@@ -25,3 +25,19 @@ Plain CSS and Hugo templates, no Node, no Tailwind, no build step beyond Hugo it
 ## Light and dark
 
 Follows the system setting; the nav button overrides it and remembers the choice in localStorage.
+
+## Images
+
+Images under `static/images` are also mounted into `assets/images` (see `module.mounts` in `config.yaml`). The `fig`, `gridfig` and
+`image` hero partials turn them into WebP at 480, 960 and 1600px inside a `<picture>`, with width and height set. Images outside
+`/images/`, GIFs and SVGs are passed through untouched.
+
+## Search
+
+`content/search.md` uses the `search` layout. The index is built by Pagefind after Hugo (see the workflow), so search only works on
+the built site, not under `hugo server`. Only pages with `data-pagefind-body` (posts and plain pages) are indexed.
+
+## Read marks
+
+Visiting a post and scrolling through about 60% of it stores its path in `localStorage`; cards and archive rows then show a ring or a tick.
+Nothing leaves the browser.

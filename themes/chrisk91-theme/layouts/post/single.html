@@ -17,7 +17,7 @@
   {{- end }}
 
   <div class="col">
-    <article class="kc rec">
+    <article class="kc rec" data-pagefind-body>
       <div class="tabs">{{ range first 2 (.Params.tags | default slice) }}<span class="tab{{ if ne . (index $.Params.tags 0) }} y{{ end }}">{{ . }}</span>{{ end }}</div>
       <div class="fields">
         <span>Published <b><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></b></span>
@@ -32,7 +32,7 @@
       <div class="prose">{{ .Content }}</div>
     </article>
 
-    {{- $newer := .PrevInSection -}}{{- $older := .NextInSection -}}
+    {{- $newer := .NextInSection -}}{{- $older := .PrevInSection -}}
     {{- if or $newer $older }}
     <nav class="pn" aria-label="More posts">
       {{ with $older }}<a href="{{ .RelPermalink }}" rel="prev"><span>← Previous post</span><div>{{ .Title }}</div></a>{{ end }}
