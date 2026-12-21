@@ -4,20 +4,20 @@
 - name: Map Route Animator
   tab: Maps
   tabclass: o
-  blurb: Draw a route, tilt the camera and export an animated MP4.
+  blurb: Custom animations for your travels - free, open-source and entirely running on vibes.
   links:
     - {kind: p, text: Try it live, url: https://chrisk91.me/CopilotMapCreator/}
     - {kind: s, text: Read write-up, url: /post/2026-12-19-Maps-and-vibes/}
 - name: PerfuRate
   tab: Android
   tabclass: y
-  blurb: Rate and keep track of your fragrance collection.
+  blurb: Calculations for syringes and infusion rates right in your pocket
   links:
-    - {kind: p, text: On Play Store, url: ""}   # TODO: add the Play Store link
+    - {kind: p, text: On Play Store, url: "https://play.google.com/store/apps/details?id=com.companyname.perfurate"}   # TODO: add the Play Store link
     - {kind: s, text: Privacy, url: /pages/perfurate_privacy_policy.html}
 - name: Vacuum panel
   tab: Home Assistant
-  blurb: A touchscreen with one button per room for my robot.
+  blurb: My fork of the lvgl buttons for ESPHome, driving my custom vacuum panel.
   links:
     - {kind: p, text: On GitHub, url: https://github.com/ChrisK91/esphome-modular-lvgl-buttons}
     - {kind: s, text: Read write-up, url: /post/2026-06-11-Vacuum-and-ESPhome/}

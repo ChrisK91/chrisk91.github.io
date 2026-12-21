@@ -23,5 +23,6 @@
 {{- if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end }}
 <link rel="preload" href="/fonts/league-spartan-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/domine-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/lac3frl.css" crossorigin>
 <link rel="stylesheet" href="{{ $css.RelPermalink }}"{{ if hugo.IsProduction }} integrity="{{ $css.Data.Integrity }}"{{ end }}>
 {{ with site.Params.analytics }}<script defer src="{{ .src }}" data-website-id="{{ .id }}" data-do-not-track="true"></script>{{ end }}

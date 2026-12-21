@@ -59,8 +59,8 @@ menus:
       weight: 0
 
 params:
-  tagline: doctor · programmer · tinkerer
-  description: Technology musings, side projects and hobbies of a doctor who programs.
+  tagline: Thank you for visiting my blog :)
+  description: Technology musings, side projects ...
   github: https://github.com/ChrisK91
   mastodon: https://med-mastodon.com/@chris
   # privacy-friendly analytics (no cookies, honours Do Not Track); remove to disable

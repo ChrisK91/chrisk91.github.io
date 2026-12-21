@@ -19,7 +19,7 @@
   --yel: #F0D69B;
   --tk: #F08A5D; --ts: #9CCBB2; --tn: #F0D69B; --tc: #7F95A6; --tf: #8FB6E8; /* code tokens */
   --hl: #1E3A3C;      /* highlighted code line */
-  --font-display: 'League Spartan', system-ui, sans-serif;
+  --font-display: 'futura-pt', 'League Spartan', system-ui, sans-serif;
   --font-body: 'Domine', Georgia, serif;
   --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
   --page: 1240px;
@@ -54,8 +54,8 @@ img, video { max-width: 100%; height: auto; }
 
 /* ---------- masthead + nav ---------- */
 .masthead { background: var(--navy); padding: 22px 0 0; overflow: hidden; }
-.wordmark { display: block; font: 800 clamp(46px, 9vw, 112px)/.82 var(--font-display); letter-spacing: -.04em; color: var(--ox); margin: 0 0 0 -.05em; white-space: nowrap; }
-.wordmark i { font-style: normal; font-weight: 300; color: var(--mint); letter-spacing: -.02em; }
+.wordmark { display: block; font: 800 clamp(46px, 9vw, 112px)/.82 var(--font-display); letter-spacing: -.03em; color: var(--ox); margin: 0 0 0 -.05em; white-space: nowrap; }
+.wordmark i { font-style: normal; font-weight: 300; color: var(--mint); letter-spacing: -.04em; }
 .rule { height: 5px; width: 70%; background: var(--ox); margin: 10px 0; }
 .tagline { font: 500 13px var(--font-mono); color: #F0EADA; padding-bottom: 18px; letter-spacing: .06em; margin: 0; }
 .nav { background: var(--mint); color: #0A1824; border-top: 3px solid var(--edge); border-bottom: 3px solid var(--edge); }

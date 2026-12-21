@@ -2,7 +2,7 @@
 title: Maps and vibes
 comments: true
 date: 2026-12-19
-outline: false
+outline: true
 image: /images/maps/road-trip.webp
 imagealt: A route animated on a map of Portugal
 imagecaption: A short animated trip in Portugal
