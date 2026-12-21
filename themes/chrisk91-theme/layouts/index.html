@@ -65,7 +65,6 @@
     <ul>
       {{- with site.Params.github }}<li><a href="{{ . }}" rel="noopener">GitHub</a>{{ with site.Params.mastodon }} · <a href="{{ . }}" rel="me noopener">Mastodon</a>{{ end }} · <a href="{{ "post/index.xml" | relURL }}">RSS</a></li>{{ end }}
       {{- range site.Params.otherSites }}<li><a href="{{ .url }}" rel="noopener">{{ .title }}</a> <span style="color:var(--mu)">{{ .label }}</span></li>{{ end }}
-      {{- range site.Menus.tools }}<li><a href="{{ .URL }}">{{ .Name }}</a> <span style="color:var(--mu)">tool</span></li>{{ end }}
     </ul>
   </div>
 </section>
