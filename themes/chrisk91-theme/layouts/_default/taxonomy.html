@@ -1,0 +1,8 @@
+{{ define "main" }}
+<section class="drawer">
+  <div class="lab"><div class="lh"><small>Index</small><h1 class="t">{{ .Title }}</h1></div></div>
+  <nav class="tags" aria-label="All tags">
+    {{- range .Data.Terms.Alphabetical }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} · {{ .Count }}</a>{{ end -}}
+  </nav>
+</section>
+{{ end }}

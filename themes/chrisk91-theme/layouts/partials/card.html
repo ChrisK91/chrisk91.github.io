@@ -1,0 +1,8 @@
+{{- /* a recent-post card: .page */ -}}
+{{- $p := .page -}}
+<article class="kc rc">
+  {{- with index ($p.Params.tags | default slice) 0 }}<span class="tab">{{ . }}</span>{{ end }}
+  <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+  <p>{{ partial "summary.html" $p }}</p>
+  <div class="meta"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2 Jan 2006" }}</time><span aria-hidden="true">·</span><span>{{ $p.ReadingTime }} min read</span></div>
+</article>

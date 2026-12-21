@@ -1,10 +1,12 @@
 {{ define "main" }}
-<div class="col-span-1 p-2 bg-white shadow-lg md:col-span-3 md:p-8 mt-2 md:mt-4">
-    <div class="prose lg:prose-xl">
-        <h1>{{ .Title }}</h1>
-        {{ .Content }}
-    </div>
-
-    {{ partial "postmosaic.html" (where .Site.RegularPages "Type" "post") }}
-</div>
+{{- $posts := (where site.RegularPages "Type" "post").ByDate.Reverse -}}
+<section class="drawer">
+  <div class="lab">
+    <div class="lh"><small>Drawer 01</small><h1 class="t">Writing</h1></div>
+    <span class="cnt">{{ len $posts }} cards</span>
+  </div>
+  {{ with .Content }}<div class="list-intro">{{ . }}</div>{{ end }}
+  {{ partial "tagchips.html" . }}
+  {{ partial "archive.html" (dict "pages" $posts "open" true) }}
+</section>
 {{ end }}

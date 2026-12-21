@@ -1,0 +1,52 @@
+# The "Things I made" shelf on the start page.
+# tabclass: "" (mint) | y (yellow) | o (orange).  links: kind p = orange primary stamp, s = mint secondary.
+# Links without a url are skipped, so unfinished entries simply show fewer stamps.
+- name: Map Route Animator
+  tab: Maps
+  tabclass: o
+  blurb: Custom animations for your travels - free, open-source and entirely running on vibes.
+  links:
+    - {kind: p, text: Try it live, url: https://chrisk91.me/CopilotMapCreator/}
+    - {kind: s, text: Read write-up, url: /post/2026-12-19-Maps-and-vibes/}
+- name: PerfuRate
+  tab: Android
+  tabclass: y
+  blurb: Calculations for syringes and infusion rates right in your pocket
+  links:
+    - {kind: p, text: On Play Store, url: "https://play.google.com/store/apps/details?id=com.companyname.perfurate"}   # TODO: add the Play Store link
+    - {kind: s, text: Privacy, url: /pages/perfurate_privacy_policy.html}
+- name: Vacuum panel
+  tab: Home Assistant
+  blurb: My fork of the lvgl buttons for ESPHome, driving my custom vacuum panel.
+  links:
+    - {kind: p, text: On GitHub, url: https://github.com/ChrisK91/esphome-modular-lvgl-buttons}
+    - {kind: s, text: Read write-up, url: /post/2026-06-11-Vacuum-and-ESPhome/}
+- name: ESPHome remote build
+  tab: Home Assistant
+  blurb: Compile ESPHome on a server behind Tailscale.
+  links:
+    - {kind: p, text: On GitHub, url: https://github.com/ChrisK91/docker-esphome-tailscale}
+    - {kind: s, text: Read write-up, url: /post/2026-06-19-Building-ESPHome-remotely-on-Hetzner/}
+- name: Camera Transfer
+  tab: Camera
+  tabclass: o
+  blurb: Canon remote capture and file transfer for Windows.
+  links:
+    - {kind: p, text: Read write-up, url: /post/2019-04-05-EOS-Transfer-CCAPI-App-For-Windows-10/}
+- name: medist.org
+  tab: Medicine
+  blurb: Checklists and calculators I use at work.
+  links:
+    - {kind: p, text: Visit site, url: https://medist.org/}
+- name: ECG Visualizer
+  tab: Web
+  tabclass: y
+  blurb: See how the electrical axis moves with leads I to III.
+  links:
+    - {kind: p, text: Try it live, url: https://chrisk91.me/ekgApp/}
+    - {kind: s, text: Read write-up, url: /post/2018-10-05-ECG-Visualizer/}
+- name: Anki bits
+  tab: Anki
+  blurb: CSS, a card heatmap and templates from the Anki years.
+  links:
+    - {kind: p, text: On GitHub, url: https://github.com/ChrisK91/Universal-Anki-CSS}

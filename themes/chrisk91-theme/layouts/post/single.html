@@ -1,59 +1,48 @@
 {{ define "main" }}
-<div class="flex w-full mt-2 bg-white shadow-lg md:mt-4">
-    <div
-        class="p-2 mb-8 md:pt-16 xl:pt-32 xl:pl-20 2xl:pl-48 md:p-8 prose-p:font-serif prose-li:font-serif prose-code:bg-bluemedium prose-code:text-white prose-code:px-1 prose-code:py-1 prose-code:rounded prose-code:select-all prose-code:font-mono prose-code:font-light prose-code:text-sm min-w-0 w-full xl:max-w-4xl">
-        <div class="prose lg:prose-xl" id="content">
-            <h1 class="mb-0 lg:mb-1" id="top-of-article">{{ .Title }}</h1>
+{{- $heads := slice -}}
+{{- range .Fragments.Headings }}{{ $heads = $heads | append .Headings }}{{ end -}}
+{{- $rail := and (ne .Params.outline false) (or .Params.keypoints (ge (len $heads) 2)) -}}
+<div class="page{{ if not $rail }} nr{{ end }}" id="top">
+  <div class="lab">
+    <div class="lh"><small>Drawer 01</small><span class="t"><a href="{{ "post/" | relURL }}">Writing</a></span></div>
+    <span class="cnt"><a href="{{ "post/" | relURL }}">← All posts</a></span>
+  </div>
 
-            <div class="not-prose">
-                {{ with .Params.tags }}
-                {{ partial "taglist.html" .}}
-                {{ end }}
-            </div>
+  {{- if $rail }}
+  <nav class="rail" aria-label="On this page"><b>Contents</b>
+    {{- if .Params.keypoints }}<a href="#key-points">Key points</a>{{ end }}
+    {{- range $heads }}<a href="#{{ .ID }}"{{ if eq .Level 2 }} class="n"{{ end }}>{{ .Title | plainify }}</a>{{ end }}
+    <a class="top" href="#top">↑ top</a>
+  </nav>
+  {{- end }}
 
-            <small class="font-sans text-sm font-bold text-bluemedium mb-4">Posted on {{ .Date.Format "January 2, 2006" }} |
-                Reading time {{ .ReadingTime }} minute{{ if (ne .ReadingTime 1) }}s{{ end }}</small>
+  <div class="col">
+    <article class="kc rec" data-pagefind-body>
+      <div class="tabs">{{ range first 2 (.Params.tags | default slice) }}<span class="tab{{ if ne . (index $.Params.tags 0) }} y{{ end }}">{{ . }}</span>{{ end }}</div>
+      <div class="fields">
+        <span>Published <b><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></b></span>
+        {{- if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}<span>Updated <b>{{ .Lastmod.Format "2006-01-02" }}</b></span>{{ end }}
+        <span>Read <b>{{ .ReadingTime }} min</b></span>
+        {{- with .Params.tags }}<span>Tags <b>{{ range $i, $t := . }}{{ if $i }} · {{ end }}<a href="{{ (printf "/tags/%s/" $t) | urlize | relURL }}">{{ $t }}</a>{{ end }}</b></span>{{ end }}
+      </div>
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.keypoints }}
+      <section class="sum" id="key-points" aria-label="Key points"><b>Key points</b>{{ . | markdownify }}</section>
+      {{- end }}
+      <div class="prose">{{ .Content }}</div>
+    </article>
 
+    {{- $newer := .NextInSection -}}{{- $older := .PrevInSection -}}
+    {{- if or $newer $older }}
+    <nav class="pn" aria-label="More posts">
+      {{ with $older }}<a href="{{ .RelPermalink }}" rel="prev"><span>← Previous post</span><div>{{ .Title }}</div></a>{{ end }}
+      {{ with $newer }}<a href="{{ .RelPermalink }}" rel="next"><span>Next post →</span><div>{{ .Title }}</div></a>{{ end }}
+    </nav>
+    {{- end }}
 
-            {{ if isset .Params "keypoints"}}
-            <div class="flex w-full mt-2 border shadow-lg not-prose border-lightgreen bg-lightyellow">
-                <div
-                    class="bg-lightgreen rotate-180 [writing-mode:_vertical-lr] p-2 font-extrabold text-bluedark text-lg uppercase tracking-wide">
-                    key points</div>
-                <div class="p-2 keypoints place-self-center">
-                    {{ .Params.keypoints | markdownify }}
-
-                </div>
-            </div>
-            {{ end }}
-
-            {{ .Content }}
-        </div>
-    </div>
-
-    {{ if isset .Params "outline"}}
-    {{ if .Params.outline}}
-    <aside
-        class="sticky self-start invisible xl:pb-2 xl:pl-4 xl:ml-8 xl:border-t xl:border-b xl:border-l-4 xl:shadow-lg top-8 2xl:border-l-8 top xl:grow w-0 xl:w-auto 2xl:ml-16 xl:visible xl:mt-32 border-l-orange border-bluedark xl:w-64 xl:min-w-64 2xl:w-80 2xl:min-w-80">
-        <h5 class="pt-3 pb-2 text-lg font-bold text-bluedark 2xl:text-4xl 2xl:font-extrabold">Outline</h5>
-        <ul class="toc">
-            <li><a href="#top-of-article">Back to top</a></li>
-        </ul>
-        {{ .TableOfContents }}
-    </aside>
-    {{ end }}
-    {{ end }}
+    {{- with .Params.mastodon }}
+    <div class="endstamps">{{ partial "stamp.html" (dict "kind" "p" "text" "Discuss on Mastodon" "url" . "ctx" "discussion of this post" "cab" true) }}</div>
+    {{- end }}
+  </div>
 </div>
-
-{{ if isset .Params "comments"}}
-{{ if .Params.Comments }}
-<div class="p-2 mt-4 mb-8 bg-white shadow-lg md:p-8">
-    <div class="mb-2 prose lg:prose-xl" id="comments-heading">
-        <h1>Comments</h1>
-    </div>
-    {{ template "_internal/disqus.html" . }}
-</div>
-{{ end }}
-{{ end }}
-
 {{ end }}

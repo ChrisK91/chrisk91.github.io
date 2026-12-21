@@ -1,10 +1,12 @@
 {{ define "main" }}
-<div class="col-span-1 p-2 bg-white shadow-lg md:col-span-3 md:p-8 mt-2 md:mt-4">
-    <div class="prose lg:prose-xl">
-        <h1>#{{ .Name }}</h1>
-        <p>Browse all posts tagged with <em>{{ .Name }}</em> below. An RSS-feed is provided on a per-tag-basis <em><a href="index.xml">here</a></em>.</p>
-    </div>
-
-    {{ partial "postmosaic.html" .Data.Pages }}
-</div>
+<section class="drawer">
+  <div class="lab">
+    <div class="lh"><small>Tag</small><h1 class="t">{{ .Title }}</h1></div>
+    <span class="cnt"><a href="{{ "tags/" | relURL }}">← All tags</a></span>
+  </div>
+  <p class="list-intro">{{ len .Pages }} {{ if eq (len .Pages) 1 }}card{{ else }}cards{{ end }} tagged <em>{{ .Title }}</em>. This tag has its own <a href="{{ .RelPermalink }}index.xml">RSS feed</a>.</p>
+  <div class="postlist">
+    {{- range .Pages.ByDate.Reverse }}{{ partial "card.html" (dict "page" .) }}{{ end }}
+  </div>
+</section>
 {{ end }}

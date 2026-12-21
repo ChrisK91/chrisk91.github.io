@@ -1,14 +1,28 @@
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta charset="utf-8" />
-    <link rel="stylesheet" href="https://use.typekit.net/wcp3hcc.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&display=swap" rel="stylesheet">
-    {{ with (templates.Defer (dict "key" "global")) }}
-        {{ partial "css.html" . }}
-    {{ end }}
-    <title>{{ if .IsHome }}Home - {{ else }}{{ if .Page.Title }}{{ .Page.Title }} - {{ end }}{{ end }}{{ .Site.Title }}</title>
-    <script src="//unpkg.com/alpinejs" defer></script>
-    <script defer src="https://analytics.chrisk91.me/script.js" data-website-id="5a247147-998a-4f84-a2a4-e5215f899bf4" data-do-not-track="true"></script>
-</head>
+{{- $title := site.Title -}}
+{{- if .IsHome }}{{ $title = printf "%s · doctor, programmer, tinkerer" site.Title }}{{ else if .Title }}{{ $title = printf "%s · %s" .Title site.Title }}{{ end -}}
+{{- $desc := cond (and .IsPage (ne .Summary "")) (.Summary | plainify | truncate 160) (site.Params.description | default "") -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+{{ with $desc }}<meta name="description" content="{{ . }}">{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ .Title | default site.Title }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ with $desc }}<meta property="og:description" content="{{ . }}">{{ end }}
+{{ with .Params.image }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+<meta name="theme-color" content="#0F2233">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">{{ else }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "post/index.xml" | relURL }}">{{ end }}
+<script>
+  /* apply a saved theme before first paint; without a saved choice the system setting decides */
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+{{- $css := slice (resources.Get "css/fonts.css") (resources.Get "css/kardex.css") | resources.Concat "css/site.css" -}}
+{{- if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end }}
+<link rel="preload" href="/fonts/league-spartan-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/domine-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/lac3frl.css" crossorigin>
+<link rel="stylesheet" href="{{ $css.RelPermalink }}"{{ if hugo.IsProduction }} integrity="{{ $css.Data.Integrity }}"{{ end }}>
+{{ with site.Params.analytics }}<script defer src="{{ .src }}" data-website-id="{{ .id }}" data-do-not-track="true"></script>{{ end }}

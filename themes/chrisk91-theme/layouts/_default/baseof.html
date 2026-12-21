@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+<head>
 {{- partial "head.html" . -}}
-
-<body class="bg-bluedark max-w-full lg:max-w-[80%] mx-auto">
-    <div class="">
-        {{- partial "header.html" . -}}
-
-        {{- block "main" . }}{{- end }}
-
-        {{- partial "footer.html" . -}}
-    </div>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{- partial "header.html" . }}
+<main id="main">
+{{- block "main" . }}{{ end }}
+</main>
+{{- partial "footer.html" . }}
+{{- partial "scripts.html" . }}
 </body>
-
 </html>

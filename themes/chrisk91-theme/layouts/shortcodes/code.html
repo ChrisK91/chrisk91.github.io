@@ -1,11 +1,7 @@
-<div class="not-prose font-mono max-w-full text-sm bg-bluemedium border-2 border-bluemedium shadow-lg my-4 hover:border-orange hover:bg-orange transition">
-    <div class="overflow-x-scroll py-1 bg-codebg">
-        {{ $input := (.Inner) }}
-        {{ transform.Highlight $input (.Get "lang") "lineNos=table, style=nord" }}
-    </div>
-    {{ with .Get "filename" }}
-    <div class="not-prose w-full text-white py-1 px-2">
-        {{ . }}
-    </div>
-    {{ end }}
+{{- $opts := "noClasses=false" -}}
+{{- with .Get "hl" }}{{ $opts = printf "%s, hl_lines=%s" $opts . }}{{ end -}}
+<div class="code">
+  {{- with .Get "filename" }}<span class="tb">{{ . }}</span>{{ end }}
+  <button type="button" class="cp" hidden aria-label="Copy this code">COPY</button>
+  {{ transform.Highlight (trim .Inner "\n") (.Get "lang") $opts }}
 </div>

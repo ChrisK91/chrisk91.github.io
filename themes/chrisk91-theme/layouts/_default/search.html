@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="drawer">
+  <div class="lab">
+    <div class="lh"><small>Index</small><h1 class="t">Search</h1></div>
+  </div>
+  <p class="list-intro">Search every post and page. The index is built together with the site and runs in your browser, nothing is sent anywhere.</p>
+  <div class="search">
+  <pagefind-input autofocus placeholder="Search the cabinet"></pagefind-input>
+  <pagefind-summary></pagefind-summary>
+  <pagefind-results></pagefind-results>
+  <noscript>Search needs JavaScript. Without it, <a href="{{ "post/" | relURL }}">browse all posts</a> instead.</noscript>
+</div>
+</section>
+<link href="{{ "pagefind/pagefind-component-ui.css" | relURL }}" rel="stylesheet">
+<script src="{{ "pagefind/pagefind-component-ui.js" | relURL }}" type="module"></script>
+{{ end }}

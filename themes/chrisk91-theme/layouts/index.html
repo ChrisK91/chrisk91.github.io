@@ -1,39 +1,71 @@
 {{ define "main" }}
-<div class="grid grid-cols-1 gap-0 gap-1 mt-2 md:gap-2 lg:gap-4 md:grid-cols-3 md:mt-4">
+{{- $posts := where site.RegularPages "Type" "post" -}}
+{{- $posts = $posts.ByDate.Reverse -}}
+<section class="drawer" id="writing" aria-labelledby="d1">
+  <div class="lab">
+    <div class="lh"><small>Drawer 01</small><h2 class="t" id="d1">Writing</h2></div>
+    <span class="cnt"><a href="{{ "post/" | relURL }}">{{ len $posts }} cards · see all →</a></span>
+  </div>
 
-    <div class="col-span-1 p-2 bg-white shadow-lg md:col-span-2 md:p-8">
-        <div class="prose lg:prose-xl" id="content">
-            <h1>{{ .Title }}</h1>
-            <p>{{ .Content }}</p>
-        </div>
+  {{- with index $posts 0 }}
+  <article class="kc hero">
+    <div class="tabs"><span class="tab y l">Latest</span>{{ with index (.Params.tags | default slice) 0 }}<span class="tab">{{ . }}</span>{{ end }}</div>
+    <div class="tx">
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p class="sm">{{ partial "summary.html" . }}</p>
+      {{- with .Fragments.Headings }}{{ with (index . 0).Headings }}
+      <p class="inside">Inside: {{ range $i, $h := . }}{{ if $i }} · {{ end }}{{ $h.Title }}{{ end }}</p>
+      {{- end }}{{ end }}
+      <div class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time><span aria-hidden="true">·</span><span>{{ .ReadingTime }} min read</span><a class="go" href="{{ .RelPermalink }}">Read →<span class="vh"> {{ .Title }}</span></a></div>
     </div>
+    {{- with .Params.image }}
+    <figure class="mat">
+      {{ partial "img.html" (dict "src" . "alt" ($.Params.imagealt | default "") "eager" true "sizes" "(min-width: 960px) 480px, 90vw") }}
+      {{- with $.Params.imagecaption }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+    {{- end }}
+  </article>
+  {{- end }}
 
-    <div class="p-2 bg-white shadow-lg md:p-8">
-        <div class="prose lg:prose-xl">
-            <h1>Links</h1>
-        </div>
+  <div class="recent">
+    {{- range first 4 (after 1 $posts) }}{{ partial "card.html" (dict "page" .) }}{{ end }}
+  </div>
 
-        <ul class="mt-4 space-y-2">
-            {{ range $site := $.Site.Params.otherSites }}
-            <li>
-                <a href="{{ $site.url }}" class="block h-full p-4 transition hover:bg-orange bg-bluemedium text-lightgreen hover:text-bluedark">
-                    <strong class="text-sm font-bold text-white uppercase lg:text-base">{{ $site.title }}</strong>
+  {{ partial "tagchips.html" . }}
+  {{ partial "archive.html" (dict "pages" (after 5 $posts) "open" false) }}
+</section>
 
-                    <p class="mt-1 text-xs font-medium lg:text-sm">{{ $site.description }}</p>
-                </a>
-            </li>
-            {{ end }}
-        </ul>
+{{ with hugo.Data.projects }}
+<section class="drawer" id="projects" aria-labelledby="d2">
+  <div class="lab">
+    <div class="lh m"><small>Drawer 02</small><h2 class="t" id="d2">Things I made</h2></div>
+    <span class="cnt">{{ len . }} shown{{ with site.Params.github }} · <a href="{{ . }}?tab=repositories" rel="noopener">all repos on GitHub ↗</a>{{ end }}</span>
+  </div>
+  <div class="shelf">
+    {{- range . }}
+    <article class="kc alt pc">
+      <span class="tab {{ .tabclass }}">{{ .tab }}</span>
+      <h3>{{ .name }}</h3>
+      <p>{{ .blurb }}</p>
+      <div class="stamps">
+        {{- range .links }}{{ if .url }}{{ partial "stamp.html" (dict "kind" .kind "text" .text "url" .url "ctx" (printf "%s, %s" .text $.Title | default .text)) }}{{ end }}{{ end -}}
+      </div>
+    </article>
+    {{- end }}
+  </div>
+</section>
+{{ end }}
 
-    </div>
-
-    <div class="col-span-1 p-2 bg-white shadow-lg md:col-span-3 md:p-8">
-        <div class="prose lg:prose-xl">
-            <h1>Posts</h1>
-        </div>
-
-        {{ partial "postmosaic.html" (where .Site.RegularPages "Type" "post") }}
-    </div>
-
-</div>
+<section class="drawer" id="about" aria-labelledby="d3">
+  <div class="lab">
+    <div class="lh s"><small>Drawer 03</small><h2 class="t" id="d3">About and elsewhere</h2></div>
+  </div>
+  <div class="about">
+    <div>{{ .Content }}</div>
+    <ul>
+      {{- with site.Params.github }}<li><a href="{{ . }}" rel="noopener">GitHub</a>{{ with site.Params.mastodon }} · <a href="{{ . }}" rel="me noopener">Mastodon</a>{{ end }} · <a href="{{ "post/index.xml" | relURL }}">RSS</a></li>{{ end }}
+      {{- range site.Params.otherSites }}<li><a href="{{ .url }}" rel="noopener">{{ .title }}</a> <span style="color:var(--mu)">{{ .label }}</span></li>{{ end }}
+    </ul>
+  </div>
+</section>
 {{ end }}
