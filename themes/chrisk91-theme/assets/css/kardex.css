@@ -226,6 +226,10 @@ figure.fig figcaption b::after { content: " " counter(fig); }
 .prose a:not(.anchor):hover { text-decoration-thickness: 3px; }
 .prose blockquote { margin: 26px 0; padding: 4px 0 4px 20px; border-left: 6px solid var(--yel); color: var(--ink); font-style: italic; }
 .prose blockquote p { margin-bottom: 10px; }
+.callout { --c: var(--mint); margin: 28px 0; padding: 14px 18px 4px; background: var(--card); border: 2px solid var(--edge); border-left: 8px solid var(--c); box-shadow: 4px 4px 0 var(--edge); rotate: -.25deg; max-width: 38em; }
+.callout-tip { --c: var(--yel); } .callout-important, .callout-warning, .callout-caution { --c: var(--ox); }
+.callout-t { font: 700 12px var(--font-mono) !important; letter-spacing: .08em; text-transform: uppercase; color: #0A1824; background: var(--c); display: inline-block; padding: 2px 8px !important; margin: 0 0 10px !important; }
+.callout p:not(.callout-t) { font-size: 16px; line-height: 1.65; }
 .prose hr { border: 0; border-top: 3px dashed var(--edge); margin: 40px 0; }
 .prose table { border-collapse: collapse; display: block; overflow-x: auto; max-width: 100%; margin: 0 0 24px; font: 400 15px/1.5 var(--font-body); }
 .prose th, .prose td { border: 2px solid var(--edge); padding: 8px 12px; text-align: left; vertical-align: top; }
