@@ -3,71 +3,50 @@ title: Map Route Animator – animate routes on a map and export MP4
 layout: landing
 url: /map-route-animator/
 date: 2026-12-25
-description: Free, open-source web app that turns a route, GPX track or photo trip into an animated map video. Runs in your browser, exports MP4, no sign-up.
+description: A free browser app for animated route maps. Add stops, a GPX track or holiday photos and export the trip as an MP4 video. Works on phones too.
 image: /images/maps/road-trip.webp
 imagealt: A route animated on a map of Portugal
 app_url: https://chrisk91.me/CopilotMapCreator/
 post_url: /post/2026-12-19-Maps-and-vibes/
-video: /images/maps/alpine-race.mp4
-videoposter: /images/maps/alpine-race.webp
-tagline: Animated travel routes for your videos. Draw a route or drop in a GPX file, press play, export an MP4.
+repo_url: https://github.com/ChrisK91/CopilotMapCreator
+tagline: Add a few stops, a GPX track or your holiday photos and get an animated map of the route as an MP4 for your video editor.
 keywords: animated route map, map animation, GPX to video, route animation, travel map animation, animated map mp4, trip map video, route animator
-features:
-- title: MP4 export
-  tab: Output
-  text: Render the animation straight in your browser and download a ready-to-edit video for DaVinci Resolve, Premiere or your phone editor.
-- title: GPX import
-  tab: Input
-  text: Load a recorded track from your watch, bike computer or phone and watch it draw itself across the map.
-- title: Photos with GPS tags
-  tab: Input
-  tabclass: y
-  text: Drop in holiday photos and the route is built from where they were taken.
-- title: Auto routing
-  tab: Routing
-  tabclass: o
-  text: Click a few stops and let the app find the way, including rail routes.
-- title: Camera moves
-  tab: Camera
-  text: Follow the route, tilt the view or zoom out to a globe for the big picture.
-- title: Multiple markers
-  tab: Map
-  tabclass: y
-  text: Place several markers and routes to tell a longer story on one map.
-- title: OpenStreetMap
-  tab: Data
-  tabclass: o
-  text: Built on open map data, so there are no watermarks and no paywall.
-- title: No account
-  tab: Privacy
-  text: Open the page and start. Nothing to install and nothing to sign up for.
 faq:
 - q: What is Map Route Animator?
-  a: A free web app that animates a route on a map and exports it as an MP4 video. It is made for travel videos, vlogs and presentations.
-- q: How do I make an animated route map?
-  a: Open the app, add your stops or import a GPX file, choose a camera style and press export. The MP4 downloads when rendering is done.
+  a: A free web app that animates a route on a map and exports it as an MP4 video. I use it for my holiday videos.
 - q: Can I turn a GPX file into a video?
-  a: Yes. Import the GPX track and the app draws the route on an OpenStreetMap background, then exports it as MP4.
-- q: Is it free?
-  a: Yes. It is free to use, there is no watermark and no account is needed.
-- q: Which browsers work?
-  a: A current desktop version of Chrome, Edge or Firefox is recommended, because video export needs a modern browser.
+  a: Yes. Import the GPX track, the app draws it on the map, and you export the animation as an MP4.
+- q: Does it cost anything, or add a watermark?
+  a: No. It is free, needs no account and does not add a watermark. The map credits are shown in the video unless you switch them off for videos you keep to yourself.
+- q: Does it work on a phone?
+  a: Yes. You can edit and export on a phone. 720p export always works there, 4K might not.
 ---
 
-I like to film my holidays, and a short animated map between two clips makes the story easier to follow. Doing that by hand meant exporting a map, drawing a line and keyframing it in a video editor. Map Route Animator does the same in a few clicks.
+I like to film my holidays, and a short animated map between two clips makes the story a lot easier to follow. Doing that by hand in DaVinci Resolve took ages and broke all the time. So I built a small web app that does it for me.
 
-## How it works
+## What you do
 
-1. **Add your route.** Click stops on the map, search for places, import a GPX track, or drop in photos that carry GPS tags.
-2. **Pick the look.** Choose a camera style, markers and the speed of the animation.
-3. **Export.** Render an MP4 and drop it into your video editor.
+1. Add places. Type a city, an address or a flight number like `LH400`, or right-click the map. If your holiday photos have GPS tags, they can build the route for you.
+2. Pick how you travelled: road, bike, walking, train, flight, boat or your own GPX track. Roads and rails follow the real network.
+3. Pick one of the twelve map styles. One of them uses satellite images.
+4. Export an MP4 in 16:9, 9:16, 1:1 or 4:5, at up to 4K and 60 fps.
 
-## Who it is for
+{{< fig wide="1" src="/images/maps/editor.jpg" alt="The editor with the route on the left, the map in the middle and the timeline below" >}}The editor: route on the left, map in the middle, timeline below.{{< /fig >}}
 
-- Travel and holiday videos
-- Cycling, hiking and road-trip recaps
-- Teaching, talks and presentations that need a moving map
+That is enough for a simple clip. If you want more control, the whole video sits on a timeline below the map. There you can stretch legs and pauses, add camera moves, zoom in when you arrive somewhere or tilt the map into 3D. Planes fly in an arc, on the globe as well, and you can let several markers race each other with a leaderboard.
 
-## The story behind it
+## On your phone
 
-The app started as an experiment in vibe coding. It began with Copilot and was rewritten in TypeScript with Claude. Read the full story in the [write-up: Maps and vibes](/post/2026-12-19-Maps-and-vibes/).
+The app also runs on a phone. The preview goes full screen and you tap things on the timeline to change them. Exporting in 720p always works there, 4K might not.
+
+{{< fig src="/images/maps/phone.jpg" alt="The editor on a phone" >}}The same editor on a phone.{{< /fig >}}
+
+## Free, and no account
+
+Nothing gets uploaded. Your trip only lives in your browser, so save it as a file if you want to keep it. Your photos never leave your device. There is no account and no watermark.
+
+The map data comes from [OpenStreetMap](https://www.openstreetmap.org/copyright) and is served by free community projects. They do most of the real work. If you make something nice with it, consider [donating to OpenStreetMap](https://supporting.openstreetmap.org/donate/).
+
+## About the code
+
+The app is vibe coded. Copilot and Claude wrote almost all of the code, I mostly steered and tested. It works for my own videos, but expect some rough edges. If something breaks, please [open an issue on GitHub](https://github.com/ChrisK91/CopilotMapCreator/issues). The long version of how it came about is in [Maps and vibes](/post/2026-12-19-Maps-and-vibes/).
