@@ -95,7 +95,7 @@ a.tab:hover, a.tab:focus-visible { --tilt: 0deg; }
 .tabs .tab { position: relative; top: 0; left: auto; }
 .hero .tab.l { --tilt: 2deg; }
 .hero .tabs .tab:nth-child(2) { --tilt: 0deg; }
-.hero h3 { font: 800 48px/1.05 var(--font-display); letter-spacing: -.02em; margin: 0 0 16px; }
+.hero h3, .hero h1 { font: 800 48px/1.05 var(--font-display); letter-spacing: -.02em; margin: 0 0 16px; }
 .hero h3 a:hover, .rc h3 a:hover { color: var(--ot); }
 .hero .sm { font: 400 19px/1.6 var(--font-body); margin: 0 0 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; max-width: 60ch; }
 .inside { font: 500 14px/1.6 var(--font-mono); color: var(--mint); margin: 0 0 14px; }
@@ -343,7 +343,7 @@ video { display: block; width: 100%; background: #000; }
   .lh.s .t, .lh.s h2 { font-size: 18px; }
   .cnt { max-width: 17ch; text-align: right; font-size: 11px; }
   .hero { grid-template-columns: 1fr; padding: 42px 20px 22px; gap: 18px; box-shadow: 6px 6px 0 var(--deep); }
-  .hero h3 { font-size: 32px; }
+  .hero h3, .hero h1 { font-size: 32px; }
   .hero .sm { font-size: 17px; }
   .inside { display: none; }
   .hero .mat { rotate: 0deg; order: 2; }
@@ -403,3 +403,24 @@ picture { display: block; }
 .search pagefind-results a { color: var(--ot); }
 .search pagefind-input input { font-family: var(--font-mono); }
 .search mark { color: #0A1824; }
+
+/* ---------- landing page (Map Route Animator) ---------- */
+.landing { max-width: 1040px; }
+.landing .hero h1 { margin-top: 0; }
+.landing .hero .sm { -webkit-line-clamp: unset; display: block; }
+.landing .stamps { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+.landing .lp-video { margin-top: 34px; }
+.landing .lp-video video { width: 100%; display: block; }
+.landing .drawer { margin-top: 56px; }
+.landing .lp-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 64px; }
+.landing .lp-grid .pc .tab { left: 14px !important; right: auto !important; }
+.landing .lp-grid .pc .tab { left: 14px; right: auto; }
+.landing .faq { padding: 32px 28px 22px; }
+.landing .faq h2 { font: 800 28px/1.1 var(--font-display); margin: 0 0 16px; }
+.landing .faq details { border-top: 2px solid var(--edge); padding: 12px 0; }
+.landing .faq summary { cursor: pointer; font: 700 17px/1.4 var(--font-display); }
+.landing .faq p { margin: 10px 0 0; line-height: 1.7; max-width: 60ch; }
+.landing .endstamps { margin: 34px 0 40px; }
+@media (max-width: 960px) { .landing .lp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .landing .lp-grid { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { .landing .lp-grid { display: grid; overflow: visible; margin: 0 0 56px; padding: 0; grid-template-columns: 1fr; gap: 46px; } }

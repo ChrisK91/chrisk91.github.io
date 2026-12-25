@@ -1,0 +1,31 @@
+{{ define "main" }}
+<div class="plain landing">
+  <article class="kc hero lp" data-pagefind-body>
+    <div class="tabs"><span class="tab y l">Web app</span><span class="tab">Maps</span></div>
+    <div class="tx">
+      <h1>Map Route Animator</h1>
+      <p class="sm">{{ .Params.tagline }}</p>
+      <div class="stamps">
+        {{ partial "stamp.html" (dict "kind" "p" "text" "Open the app" "url" .Params.app_url "ctx" "Map Route Animator" "cab" false) }}
+        {{ partial "stamp.html" (dict "kind" "s" "text" "Read the story" "url" .Params.post_url "ctx" "Maps and vibes write-up" "cab" false) }}
+        {{ with .Params.repo_url }}{{ partial "stamp.html" (dict "kind" "s" "text" "Source" "url" . "ctx" "Map Route Animator on GitHub" "cab" false) }}{{ end }}
+      </div>
+    </div>
+    <figure class="mat">
+      {{ partial "img.html" (dict "src" .Params.image "alt" .Params.imagealt "eager" true "sizes" "(min-width: 960px) 480px, 90vw") }}
+    </figure>
+  </article>
+
+  <article class="kc rec">
+    <div class="tabs"><span class="tab">About</span></div>
+    <div class="prose">{{ .Content }}
+    </div>
+  </article>
+
+  <div class="endstamps">{{ partial "stamp.html" (dict "kind" "p" "text" "Try it now" "url" .Params.app_url "ctx" "Map Route Animator" "cab" true) }}</div>
+</div>
+
+{{- /* structured data for search engines */ -}}
+{{- $app := dict "@context" "https://schema.org" "@type" "WebApplication" "name" "Map Route Animator" "url" .Params.app_url "description" .Description "applicationCategory" "MultimediaApplication" "operatingSystem" "Any (modern web browser)" "browserRequirements" "Requires JavaScript and a modern browser" "image" (.Params.image | absURL) "inLanguage" "en" "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "EUR") "author" (dict "@type" "Person" "name" "Chris" "url" site.BaseURL) -}}
+<script type="application/ld+json">{{ $app | jsonify | safeJS }}</script>
+{{ end }}

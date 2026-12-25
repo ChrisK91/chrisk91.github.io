@@ -21,7 +21,7 @@ The problem is, that this takes a huge amount of time and is quite fragile. I've
 
 So I thought: why not ask Copilot if that is possible? And so began my vibe coding journey.
 
-And if you are just here for a link - go to https://chrisk91.me/CopilotMapCreator
+And if you are just here for a link - go to https://chrisk91.me/CopilotMapCreator or read the [short overview of the app](/map-route-animator/).
 
 ## How it began
 
