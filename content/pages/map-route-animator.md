@@ -11,15 +11,6 @@ post_url: /post/2026-12-19-Maps-and-vibes/
 repo_url: https://github.com/ChrisK91/CopilotMapCreator
 tagline: Add a few stops, a GPX track or your holiday photos and get an animated map of the route as an MP4 for your video editor.
 keywords: animated route map, map animation, GPX to video, route animation, travel map animation, animated map mp4, trip map video, route animator
-faq:
-- q: What is Map Route Animator?
-  a: A free web app that animates a route on a map and exports it as an MP4 video. I use it for my holiday videos.
-- q: Can I turn a GPX file into a video?
-  a: Yes. Import the GPX track, the app draws it on the map, and you export the animation as an MP4.
-- q: Does it cost anything, or add a watermark?
-  a: No. It is free, needs no account and does not add a watermark. The map credits are shown in the video unless you switch them off for videos you keep to yourself.
-- q: Does it work on a phone?
-  a: Yes. You can edit and export on a phone. 720p export always works there, 4K might not.
 ---
 
 I like to film my holidays, and a short animated map between two clips makes the story a lot easier to follow. Doing that by hand in DaVinci Resolve took ages and broke all the time. So I built a small web app that does it for me.

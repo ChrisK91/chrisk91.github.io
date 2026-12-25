@@ -19,11 +19,6 @@
   <article class="kc rec">
     <div class="tabs"><span class="tab">About</span></div>
     <div class="prose">{{ .Content }}
-      <h2 id="faq">Questions</h2>
-      {{- range .Params.faq }}
-      <h3>{{ .q }}</h3>
-      <p>{{ .a }}</p>
-      {{- end }}
     </div>
   </article>
 
@@ -32,9 +27,5 @@
 
 {{- /* structured data for search engines */ -}}
 {{- $app := dict "@context" "https://schema.org" "@type" "WebApplication" "name" "Map Route Animator" "url" .Params.app_url "description" .Description "applicationCategory" "MultimediaApplication" "operatingSystem" "Any (modern web browser)" "browserRequirements" "Requires JavaScript and a modern browser" "image" (.Params.image | absURL) "inLanguage" "en" "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "EUR") "author" (dict "@type" "Person" "name" "Chris" "url" site.BaseURL) -}}
-{{- $items := slice -}}
-{{- range .Params.faq }}{{ $items = $items | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) }}{{ end -}}
-{{- $faq := dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $items -}}
 <script type="application/ld+json">{{ $app | jsonify | safeJS }}</script>
-<script type="application/ld+json">{{ $faq | jsonify | safeJS }}</script>
 {{ end }}
