@@ -1,0 +1,59 @@
+{{ define "main" }}
+<div class="plain landing">
+  <article class="kc hero lp" data-pagefind-body>
+    <div class="tabs"><span class="tab y l">Free web app</span><span class="tab">Maps</span></div>
+    <div class="tx">
+      <h1>Map Route Animator</h1>
+      <p class="sm">{{ .Params.tagline }}</p>
+      <div class="stamps">
+        {{ partial "stamp.html" (dict "kind" "p" "text" "Open the app" "url" .Params.app_url "ctx" "Map Route Animator" "cab" false) }}
+        {{ partial "stamp.html" (dict "kind" "s" "text" "Read the story" "url" .Params.post_url "ctx" "Maps and vibes write-up" "cab" false) }}
+      </div>
+    </div>
+    <figure class="mat">
+      {{ partial "img.html" (dict "src" .Params.image "alt" .Params.imagealt "eager" true "sizes" "(min-width: 960px) 480px, 90vw") }}
+    </figure>
+  </article>
+
+  {{ with .Params.video }}
+  <div class="lp-video">
+    <figure class="fig wide">
+      <div class="mat"><video controls loop muted playsinline preload="none"{{ with $.Params.videoposter }} poster="{{ . }}"{{ end }} src="{{ . }}" aria-label="Example route animation exported from Map Route Animator"></video></div>
+      <figcaption><b>FIG.</b>An example animation, exported straight from the app.</figcaption>
+    </figure>
+  </div>
+  {{ end }}
+
+  <section class="drawer" aria-labelledby="lp-features">
+    <div class="lab"><div class="lh"><small>Features</small><h2 class="t" id="lp-features">What it does</h2></div></div>
+    <div class="shelf lp-grid">
+      {{- range .Params.features }}
+      <article class="kc alt pc"><span class="tab {{ .tabclass }}">{{ .tab }}</span><h3>{{ .title }}</h3><p>{{ .text }}</p></article>
+      {{- end }}
+    </div>
+  </section>
+
+  <article class="kc rec">
+    <div class="tabs"><span class="tab">Guide</span></div>
+    <div class="prose">{{ .Content }}</div>
+  </article>
+
+  <section class="kc rec faq">
+    <div class="tabs"><span class="tab y">FAQ</span></div>
+    <h2>Frequently asked questions</h2>
+    {{- range .Params.faq }}
+    <details><summary>{{ .q }}</summary><p>{{ .a }}</p></details>
+    {{- end }}
+  </section>
+
+  <div class="endstamps">{{ partial "stamp.html" (dict "kind" "p" "text" "Try it now" "url" .Params.app_url "ctx" "Map Route Animator" "cab" true) }}</div>
+</div>
+
+{{- /* structured data for search engines */ -}}
+{{- $app := dict "@context" "https://schema.org" "@type" "WebApplication" "name" "Map Route Animator" "url" .Params.app_url "description" .Params.description "applicationCategory" "MultimediaApplication" "operatingSystem" "Any (modern web browser)" "browserRequirements" "Requires JavaScript and a modern browser" "image" (.Params.image | absURL) "inLanguage" "en" "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "EUR") "author" (dict "@type" "Person" "name" "Chris" "url" site.BaseURL) -}}
+{{- $items := slice -}}
+{{- range .Params.faq }}{{ $items = $items | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) }}{{ end -}}
+{{- $faq := dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $items -}}
+<script type="application/ld+json">{{ $app | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ $faq | jsonify | safeJS }}</script>
+{{ end }}

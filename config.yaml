@@ -54,6 +54,9 @@ menus:
       weight: 60
       params: {external: true, xl: true}
   tools:
+    - name: Map Route Animator
+      url: https://chrisk91.me/CopilotMapCreator/
+      weight: -1
     - name: EKG visualizer
       url: https://chrisk91.me/ekgApp/
       weight: 0

@@ -7,7 +7,7 @@
   blurb: Custom animations for your travels - free, open-source and entirely running on vibes.
   links:
     - {kind: p, text: Try it live, url: https://chrisk91.me/CopilotMapCreator/}
-    - {kind: s, text: Read write-up, url: /post/2026-12-19-Maps-and-vibes/}
+    - {kind: s, text: About the app, url: /map-route-animator/}
 - name: PerfuRate
   tab: Android
   tabclass: y

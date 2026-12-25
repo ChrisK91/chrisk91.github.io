@@ -1,6 +1,7 @@
 {{- $title := site.Title -}}
 {{- if .IsHome }}{{ $title = printf "%s · doctor, programmer, tinkerer" site.Title }}{{ else if .Title }}{{ $title = printf "%s · %s" .Title site.Title }}{{ end -}}
 {{- $desc := cond (and .IsPage (ne .Summary "")) (.Summary | plainify | truncate 160) (site.Params.description | default "") -}}
+{{- with .Params.description }}{{ $desc = . }}{{ end -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $title }}</title>
